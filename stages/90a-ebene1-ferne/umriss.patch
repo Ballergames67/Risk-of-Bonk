@@ -1,0 +1,63 @@
+--- a/v2/js/assets.js
++++ b/v2/js/assets.js
+@@ -429,7 +429,7 @@
+ const WEISS = [1, 1, 1];
+ // Dreiecksliste eines Teils auf Fernstufe k (0, 1: Fernstufen, 2: Weitstufe, 3: Horizont); nichts = seine gewöhnliche
+ // grob: [Rasterweite der Weitstufe, der Horizontstufe] in Metern, siehe grobform.js
+-const fernliste = (geo, fern, k, grob) => { const I = k > 1 ? (k > 2 && geo.userData.horizont) || geo.userData.weit || fern?.[1] : fern?.[k], c = k > 1 && grob ? grob[k - 2] : 0; return c && geo.index ? grobform(geo, I || geo.index.array, c) : I; };
++const fernliste = (geo, fern, k, grob) => { const I = k > 1 ? (k > 3 && geo.userData.umriss) || (k > 2 && geo.userData.horizont) || geo.userData.weit || fern?.[1] : fern?.[k], c = k > 1 && grob ? grob[k - 2] : 0; return c && geo.index ? grobform(geo, I || geo.index.array, c) : I; };
+ const fernzahl = ({ geo, fern, st = 63 }, k, grob) => st & 2 << k ? (fernliste(geo, fern, k, grob) || geo.index?.array)?.length ?? geo.attributes.position.count : 0;
+ // list.fern: [erste, letzte + 1] der Fernstufen mit eigener Liste
+ function concat(list, mat, withCenter) {
+@@ -500,13 +500,13 @@
+   for (let i = 0; i < I.length; i += 3) { const r = wurzel(I[i]), s = wurzel(I[i + 1]); if (s !== r) E[s] = r; const t = wurzel(I[i + 2]); if (t !== r) E[t] = r; }
+   const K = new Map(); for (let i = 0; i < n; i++) { const r = wurzel(i), x = P[i * ps], z = P[i * ps + 2]; let k = K.get(r); if (!k) K.set(r, k = [x, x, z, z]); if (x < k[0]) k[0] = x; if (x > k[1]) k[1] = x; if (z < k[2]) k[2] = z; if (z > k[3]) k[3] = z; }
+   for (const [r, k] of K) k[4] = Math.max(k[1] - k[0], k[3] - k[2]) > ABSCHNITT * 1.6 ? 'g' + r : Math.floor((k[0] + k[1]) / 2 / ABSCHNITT) + ',' + Math.floor((k[2] + k[3]) / 2 / ABSCHNITT);
+-  const listen = [I, u.fern[0], u.fern[1], u.weit, u.horizont], T = new Map();
+-  listen.forEach((L, s) => { if (L) for (let i = 0; i < L.length; i += 3) { const k = K.get(wurzel(L[i]))[4]; let t = T.get(k); if (!t) T.set(k, t = [[], [], [], [], []]); t[s].push(L[i], L[i + 1], L[i + 2]); } });
++  const listen = [I, u.fern[0], u.fern[1], u.weit, u.horizont, u.umriss], T = new Map();
++  listen.forEach((L, s) => { if (L) for (let i = 0; i < L.length; i += 3) { const k = K.get(wurzel(L[i]))[4]; let t = T.get(k); if (!t) T.set(k, t = [[], [], [], [], [], []]); t[s].push(L[i], L[i + 1], L[i + 2]); } });
+   if (T.size < 2) return null; const neu = new Int32Array(n), aus = [];
+   for (const [k, t] of T) {
+     neu.fill(-1); const alt = []; const L = t.map((l, s) => { if (!listen[s]) return undefined; const a = new Uint32Array(l.length); for (let i = 0; i < l.length; i++) { const v = l[i]; if (neu[v] < 0) { neu[v] = alt.length; alt.push(v); } a[i] = neu[v]; } return a; });
+     const g = new THREE.BufferGeometry(); for (const q in G) { const W = werte(G[q]), s = G[q].itemSize, A = new Float32Array(alt.length * s); for (let i = 0; i < alt.length; i++) for (let e = 0; e < s; e++) A[i * s + e] = W[alt[i] * s + e]; g.setAttribute(q, new THREE.BufferAttribute(A, s)); }
+-    g.setIndex(new THREE.BufferAttribute(L[0], 1)); g.userData = { shared: u.shared, fern: [L[1], L[2]], abschnitte: null, eigen: k[0] === 'g' }; if (L[3]) g.userData.weit = L[3]; if (L[4]) g.userData.horizont = L[4]; g.computeBoundingBox(); aus.push(g);
++    g.setIndex(new THREE.BufferAttribute(L[0], 1)); g.userData = { shared: u.shared, fern: [L[1], L[2]], abschnitte: null, eigen: k[0] === 'g' }; if (L[3]) g.userData.weit = L[3]; if (L[4]) g.userData.horizont = L[4]; if (L[5]) g.userData.umriss = L[5]; g.computeBoundingBox(); aus.push(g);
+   }
+   GETEILT.push(geo); return u.abschnitte = aus;   // nach dem Weltbau wieder frei (werteWeg)
+ }
+--- a/v2/js/hd.js
++++ b/v2/js/hd.js
+@@ -16,7 +16,7 @@
+ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+ const VOR = /^duenenglanz_mobil/, frueher = async (datei) => { if (VOR.test(datei)) await vorstufen('assets/' + datei + '_vor.bin').catch(e => console.warn('Vorstufe fehlt:', datei, e)); };   // Kits mit einer zusätzlichen Stufe vor der ersten
+ const RUECK = /^(bosswerk|morgenhain|reifkrone|erzherz|duenenglanz|glutthron|lebenswelt)/;   // Kits mit einer Liste sichtbarer Rückseiten (rueckseiten.js)
+-const HORIZONT = /^(morgenhain|laubwerk|dorf|wiesenwerk|lebenswelt\/w1|reifkrone|glutthron|duenenglanz|stage4_neu|stage2_neu|lebenswelt\/w2)_mobil/, ferner = async (datei) => { if (HORIZONT.test(datei)) await horizont('assets/' + datei + '_horizont.bin').catch(e => console.warn('Horizontstufe fehlt:', datei, e)); };   // leichte Kits mit vierter Stufe (tools/assets/horizont.mjs)
++const HORIZONT = /^(morgenhain|laubwerk|dorf|wiesenwerk|stage1_neu|lebenswelt\/w1|reifkrone|glutthron|duenenglanz|stage4_neu|stage2_neu|lebenswelt\/w2)_mobil/, ferner = async (datei) => { if (HORIZONT.test(datei)) await horizont('assets/' + datei + '_horizont.bin').catch(e => console.warn('Horizontstufe fehlt:', datei, e)); };   // leichte Kits mit vierter Stufe (tools/assets/horizont.mjs)
+ const KITS = {};   // Vorsatz -> { geladen, an, leicht }
+ export const kitHD = (pfx) => KITS[pfx] ||= { geladen: false, an: false, leicht: false };
+ export const hatHD = (pfx, name) => kitHD(pfx).an && !!lib[pfx + '_' + name];
+@@ -59,7 +59,7 @@
+ 
+ // Alle Teile einer Fernfassung mit demselben Stoff als ein Netz
+ const einNetz = (e, mat) => { const l = e.parts.filter(p => p.mat === mat).map(p => p.geo); if (l.length < 2) return l[0] || null; const g = mergeGeometries(l); g.userData.shared = true;
+-  for (const s of ['weit', 'horizont']) if (l.some(q => q.userData[s])) { let v = 0; const W = []; for (const q of l) { for (const i of q.userData[s] || q.userData.weit || q.index.array) W.push(i + v); v += q.attributes.position.count; } if (v < 65536) g.userData[s] = Uint16Array.from(W); } return g; };
++  for (const s of ['weit', 'horizont', 'umriss']) if (l.some(q => q.userData[s])) { let v = 0; const W = []; for (const q of l) { for (const i of q.userData[s] || (s === 'umriss' && q.userData.horizont) || q.userData.weit || q.index.array) W.push(i + v); v += q.attributes.position.count; } if (v < 65536) g.userData[s] = Uint16Array.from(W); } return g; };
+ export function stufen(e, mittel, fern) {
+   const da = new Set();
+   for (const p of e.parts) { if (e.laubneu && p.geo.userData.weit) { da.add(p.mat); continue; }   // neue Kronen (laubwerk.js): Äpfel, Blüten und Stamm behalten ihre geprüften Listen
+--- a/v2/js/mondschloss.js
++++ b/v2/js/mondschloss.js
+@@ -21,10 +21,10 @@
+   const b = await hole(url), n = new DataView(b).getUint32(0, true), I = new Uint16Array(b, 4 + n);
+   for (const [name, i, ecken, zahl, a, l] of JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n)))) { const U = lib[name]?.luecken, g = U?.includes(i) ? null : lib[name]?.parts[U ? i - U.filter(q => q < i).length : i]?.geo; if (l && g && g.attributes.position.count === ecken && g.index?.count === zahl) g.userData.vor = I.subarray(a, a + l); }
+ }
+-// Vierte Stufe („Horizont“, tools/assets/horizont.mjs): nur noch der Umriss, für die weite Ferne der Quest-Fassung. Zählt auf den Ecken nach rueckseiten(), also danach laden.
++// Vierte Stufe („Horizont“, tools/assets/horizont.mjs): nur noch der Umriss, für die weite Ferne der Quest-Fassung; ein zweites Listenpaar (freiwillig) gilt ab der fünften Grenze. Zählt auf den Ecken nach rueckseiten(), also danach laden.
+ export async function horizont(url) {
+   const b = await hole(url), n = new DataView(b).getUint32(0, true), I = new Uint16Array(b, 4 + n);
+-  for (const [name, i, ecken, zahl, a, l] of JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n)))) { const U = lib[name]?.luecken, g = U?.includes(i) ? null : lib[name]?.parts[U ? i - U.filter(q => q < i).length : i]?.geo; if (g && g.attributes.position.count === ecken && g.index?.count === zahl) g.userData.horizont = I.subarray(a, a + l); }
++  for (const [name, i, ecken, zahl, a, l, a2, l2] of JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n)))) { const U = lib[name]?.luecken, g = U?.includes(i) ? null : lib[name]?.parts[U ? i - U.filter(q => q < i).length : i]?.geo; if (g && g.attributes.position.count === ecken && g.index?.count === zahl) { if (l) g.userData.horizont = I.subarray(a, a + l); if (l2) g.userData.umriss = I.subarray(a2, a2 + l2); } }
+ }
+ // Zusatzkits kommen ohne Bilder: ihre Teile bekommen die Stoffe des Hauptkits (gleicher Name, bewegt oder fest)
+ export async function zusatz(loadKit, url) {

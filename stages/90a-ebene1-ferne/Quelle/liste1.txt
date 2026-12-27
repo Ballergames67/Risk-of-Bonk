@@ -1,0 +1,1 @@
+^MH_(Ruine_(Turm|Tempel|Bogen)|Gewaechshaus|Baumhaus|Rosenpavillon|Huehnerstall|Pilzhaus|Haengebruecke|Marktstand_(Brot|Traenke|Stoffe)|Crag|Slate|Steinbogenbruecke)$

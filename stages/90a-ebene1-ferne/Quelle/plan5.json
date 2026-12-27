@@ -1,0 +1,67 @@
+{
+"wiesenwerk_mobil": {
+"WS_Feenhut_A": {
+"3": 36,
+"4": 36
+},
+"WS_Feenhut_V": {
+"4": 36
+},
+"WS_Feenhut_B": {
+"4": 36
+},
+"WS_Sonnenblume_A": {
+"3": 76,
+"4": 36,
+"klein": 16,
+"auf": {
+"3": 1,
+"4": 1
+},
+"anteil": {
+"4": 0.6
+}
+},
+"WS_Sonnenblume_B": {
+"3": 76,
+"4": 36,
+"klein": 16,
+"auf": {
+"3": 1,
+"4": 1
+},
+"anteil": {
+"4": 0.6
+}
+},
+"WS_Sonnenblume_C": {
+"3": 76,
+"4": 36,
+"klein": 16,
+"auf": {
+"3": 1,
+"4": 1
+},
+"anteil": {
+"4": 0.6
+}
+},
+"WS_Windmuehle": {
+"4": 2600,
+"klein": 14,
+"kmin": 5,
+"auf": {
+"3": 2,
+"4": 1
+}
+}
+},
+"morgenhain_mobil": {
+"MH_Flint_fern": {
+"4": 110
+},
+"MH_Menhir_fern": {
+"4": 480
+}
+}
+}
