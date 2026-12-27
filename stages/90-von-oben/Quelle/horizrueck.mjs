@@ -3,8 +3,8 @@
 import fs from 'fs'; import { lesen } from '/arbeit/rw_82/tools/assets/packen.mjs';
 const auf = (p) => { const b = lesen(p), n = b.readUInt32LE(0); return { K: JSON.parse(b.subarray(4, 4 + n)), I: new Uint16Array(new Uint8Array(b.subarray(4 + n)).buffer) }; };
 const [h, r, z] = process.argv.slice(2), H = auf(h), R = auf(r), M = new Map(R.K.map(e => [e[0] + '#' + e[1], e])), kopf = [], daten = []; let ab = 0, um = 0, rs = 0;
-for (const [name, i, ecken, zahl, a, l] of H.K) { let L = H.I.slice(a, a + l), E = ecken, Z = zahl; const e = M.get(name + '#' + i);
+for (const [name, i, ecken, zahl, a, l, a2, l2] of H.K) { let L = H.I.slice(a, a + l), U = l2 ? H.I.slice(a2, a2 + l2) : null, E = ecken, Z = zahl; const e = M.get(name + '#' + i);
   if (e && e[2] === ecken && e[3] === zahl) { const S = [0, 1, 2, 3].map(k => e[5 + 2 * k] ? R.I.subarray(e[4 + 2 * k], e[4 + 2 * k] + e[5 + 2 * k]) : null), neu = new Map(); for (const s of S) if (s) for (const v of s) if (!neu.has(v)) neu.set(v, ecken + neu.size);
-    if (ecken + neu.size <= 65535) { E += neu.size; Z += S[0]?.length || 0; um++; if (S[3] && S[3].length <= l / 4) { const J = []; for (let q = 0; q < S[3].length; q += 3) J.push(neu.get(S[3][q]), neu.get(S[3][q + 2]), neu.get(S[3][q + 1])); L = Uint16Array.from([...L, ...J]); rs += J.length / 3; } } }
-  kopf.push([name, i, E, Z, ab, L.length]); daten.push(Buffer.from(L.buffer, L.byteOffset, L.byteLength)); ab += L.length; }
+    if (ecken + neu.size <= 65535) { E += neu.size; Z += S[0]?.length || 0; um++; if (S[3] && S[3].length <= l / 4) { const J = []; for (let q = 0; q < S[3].length; q += 3) J.push(neu.get(S[3][q]), neu.get(S[3][q + 2]), neu.get(S[3][q + 1])); L = Uint16Array.from([...L, ...J]); if (U) U = Uint16Array.from([...U, ...J]); rs += J.length / 3; } } }
+  const z = [name, i, E, Z, ab, L.length]; daten.push(Buffer.from(L.buffer, L.byteOffset, L.byteLength)); ab += L.length; if (U) { z.push(ab, U.length); daten.push(Buffer.from(U.buffer, U.byteOffset, U.byteLength)); ab += U.length; } kopf.push(z); }
 const K = Buffer.from(JSON.stringify(kopf)), pad = (4 - K.length % 4) % 4, B = Buffer.alloc(4); B.writeUInt32LE(K.length + pad); fs.writeFileSync(z, Buffer.concat([B, K, Buffer.alloc(pad, 32), ...daten])); console.log(z, kopf.length, 'Einträge,', um, 'umgeschrieben,', rs, 'Rückseiten-Dreiecke');

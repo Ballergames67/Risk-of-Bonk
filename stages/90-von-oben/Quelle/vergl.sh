@@ -1,0 +1,3 @@
+# vergl.sh <kit.glb> <name> <Entfernungen> <Raster> <Läufe> <Fassung…>: jede Fassung = Ordner/Name (dazu _fern/_horizont/_vor.bin); Stufen, wie das Spiel sie zeichnet, alle gegen das volle Netz
+S=/arbeit; cd $S; export MESHOPT=$S/mopt/node_modules/meshoptimizer EIGEN=1 GROB=1; K=$1 nm=$2 D=$3 R=$4 n=$5; shift 5; f() { [ -f $1 ] && echo $1; }; VG=""; for v in "$@"; do VG="$VG;$(f ${v}_fern.bin),$(f ${v}_horizont.bin),$(f ${v}_vor.bin)"; done
+for ((k=0;k<n;k++)); do TEIL=$k/$n RASTER=$R VERGLEICH="${VG:1}" node tools/obenwahl.mjs rechne f90/v_${nm}_$k $K $D > f90/v_${nm}_$k.txt 2>&1 & done; wait
