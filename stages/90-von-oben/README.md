@@ -1,6 +1,57 @@
 # Paket 90: Welten von oben
 
-Teil 1 ist auf main (`7ae5c9c`). **Teil 1b ersetzt neun Listen daraus.** Teil 2 (Ebene 2) folgt in diesem Ordner.
+Teil 1 und 1b (Ebene 4) sind auf main. **Neu ist Teil 2, Ebene 2**, im Unterordner `Teil2/`. Ebene 1 folgt als Paket 90a.
+
+## Teil 2: Das Frostschloss von oben (Ebene 2)
+
+![Links main, Mitte neu, rechts volles Modell, aus 32 und 70 m](Teil2/Bilder.jpg)
+
+### Was anders ist
+
+- **Keine Klötze mehr in der Ferne.** 58 Bausteine benutzten ab 9 m eigene, sehr grobe Fernnetze: Die Eisklippe war ein paar blaue Quader, Statuen waren Kegel, Zelte rot ohne Muster, der Torbogen eine blaue Schachtel. Sie benutzen jetzt neu gerechnete Listen des vollen Modells und behalten Form, Muster und Farbe.
+- **Alle übrigen Listen neu gewählt**, mit Blicken von oben und von der Seite. Je Baustein und Stufe trat main gegen bis zu siebzehn neue Fassungen an. Geprüft wird jetzt auch die mittlere Farbe, damit nichts beim Umschalten umkippt (rotes Zelt, blauer Umhang).
+- **Zwei neue Horizontdateien** (`stage2_neu`, `w2`), damit auch diese Bausätze ab 80 m leichter werden.
+- **Rückseiten geschlossen:** Höhlenmalerei (`stage2_neu`), Mauerkronen und Säulen der Boss-Arena (`a2`).
+
+### Einbauen
+
+15 Dateien aus `Teil2/Einbau/v2/assets/`, alle roh:
+
+| Datei | |
+|---|---|
+| `reifkrone_mobil_fern.bin`, `_horizont.bin` | ersetzt |
+| `reifkrone_mobil_plus_fern.bin`, `_horizont.bin` | ersetzt |
+| `stage2_neu_mobil_fern.bin`, `lebenswelt/w2_mobil_fern.bin` | ersetzt |
+| **`stage2_neu_mobil_horizont.bin`, `lebenswelt/w2_mobil_horizont.bin`** | **neu** |
+| `stage2_neu.glb`, `stage2_neu_mobil.glb` | ersetzt, Rückseiten (auch PC) |
+| `arena/a2.glb`, `a2_mobil.glb`, `a2_fern.bin`, `a2_mobil_fern.bin`, `a2_rueck.bin` | ersetzt, Mauerkronen (auch PC) |
+
+- `Teil2/Vorschlag/ebene2-horizont.patch` gegen main `af3b8db` (`patch -p1`), eine Zeile in `hd.js`: lädt die beiden neuen Horizontdateien. **Ohne sie bleiben die zwei Dateien wirkungslos, das Übrige funktioniert trotzdem.**
+- Nach dem Packen bitte einmal `node tools/assets/feinorte.mjs` laufen lassen, weil `a2` neu ist.
+- Die Form großer Modelle ändert sich nicht, die Kernquader in `kerne.js` bleiben gültig.
+
+### Gemessen
+
+Brille, 294 Blicke vom Boden und 150 aus 14 m Höhe:
+
+| | Mittel main | neu | schwerster Blick main | neu |
+|---|---|---|---|---|
+| Boden | 182.500 | 183.900 | 310.600 | 310.600 |
+| Flug | 194.800 | 197.100 | 352.700 | 359.200 |
+
+Das ist im Mittel rund 1 % mehr als main, im schwersten Flugblick knapp 2 %, am Boden bleibt der schwerste Blick gleich. Dafür kommt das Bild dem vollen Modell deutlich näher. Bildfehler im Spiel, 105 Bausteine:
+
+| Entfernung | main | neu |
+|---|---|---|
+| 16 m | 31,9 | 27,4 |
+| 32 m | 55,8 | 43,5 |
+| 70 m | 56,3 | 52,5 |
+
+Die acht Listen und Horizontdateien wachsen gepackt zusammen von 1,09 auf 1,72 MB.
+
+Geprüft: Brillen-Fassung, VR-Turbo und PC geladen, keine Fehlermeldung, keine fehlende Datei. Von 315 verglichenen Stellen (105 Bausteine, drei Entfernungen) sind 101 deutlich näher am vollen Modell und fünf etwas weiter weg als main, am meisten `RF_Mauer` auf 32 m und `NZ_Gipfel` auf 16 m. Rund 15 Bausteine im Bild angesehen, darunter diese beiden: dort ist kein Unterschied zu erkennen. Nicht geprüft: eine echte Quest.
+
+---
 
 ## Teil 1b: neun Listen der Wüste, bitte austauschen
 
