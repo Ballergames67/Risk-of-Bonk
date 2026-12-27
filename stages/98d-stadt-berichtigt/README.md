@@ -1,6 +1,6 @@
 # Paket 98d: Stadthäuser der Ebenen 2 und 4, berichtigt (Brille)
 
-**Ersetzt Paket 98 und 98b.** Dort hatte mein Messwerkzeug die Stoffe beidseitig gezeichnet, das Spiel zeichnet sie einseitig. Deshalb fehlten in der Ferne Flächen, zum Beispiel die Dachterrasse von `B4_HausA`. Hier ist alles einseitig neu gerechnet und verglichen.
+**Ersetzt Paket 98 und 98b. Für `b2_horizont.bin` gilt inzwischen die neuere Fassung aus `stages/98e-eisburg-ferne/`.** Dort hatte mein Messwerkzeug die Stoffe beidseitig gezeichnet, das Spiel zeichnet sie einseitig. Deshalb fehlten in der Ferne Flächen, zum Beispiel die Dachterrasse von `B4_HausA`. Hier ist alles einseitig neu gerechnet und verglichen.
 
 Verglichen wird mit dem Stand **vor** Paket 98 und 98b, im Folgenden „alt".
 
