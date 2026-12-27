@@ -1,0 +1,14 @@
+const {chromium}=require('playwright'),D=__dirname,T='file://'+D+'/../../ttf/',Z='/home/user/Risk-of-Bonk/spelldrawn-instagram/slides';require('fs').mkdirSync(Z,{recursive:true});
+// n Name, f Farbe, y Oberkante, h Hoechsthoehe der Buchstaben, o Verdunkelung des Hintergrunds
+const L=[['b1b','EICHBART','#FFE14A',58,262,.10,'every swipe gets worse.'],['b2b','HRIMGAR','#E4F7FF',70,300,.18,'you swiped. he noticed.'],['b3c','MORL','#FF9A3D',70,452,.42,'he never clocked out.'],['b4b','KHERET','#FFF3D6',56,262,.40,'yes, that is the king.'],['b5b','AZGOROTH','#FFC94A',74,286,.10,'you could have stopped at 4.']];
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1350}});await p.goto('file://'+D+'/leer.html');let i=0;
+for(const [k,n,f,y,h,o,s] of L){i++;await p.setContent(`<style>@font-face{font-family:N;src:url(${T}anton-400.ttf)}@font-face{font-family:S;src:url(${T}bricolage-grotesque-800.ttf)}*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;background:#000}img{position:absolute;inset:0;width:1080px;height:1350px}
+.d{position:absolute;inset:0;background:rgba(10,6,24,${o})}#n{position:absolute;left:60px;top:0;font:400 400px/1 N;color:${f};white-space:nowrap;transform-origin:0 0}
+.c{filter:drop-shadow(0 6px 26px rgba(8,4,20,.55))}.u{position:absolute;inset:auto 0 0 0;height:430px;background:linear-gradient(transparent,rgba(8,4,18,.62) 52%,rgba(8,4,18,.9))}
+#s{position:absolute;left:64px;right:64px;bottom:${i==5?150:76}px;font:800 ${i==1?90:78}px/1 S;letter-spacing:-.028em;color:#fff}.m{position:absolute;left:66px;bottom:78px;font:800 38px/1 S;letter-spacing:-.01em;color:${f}}</style>
+<img src="file://${D}/h_${k}.png"><div class=d></div>${i==1?'<div style="position:absolute;inset:0;background:radial-gradient(circle at 60px 235px,rgba(10,42,120,.86),rgba(12,48,130,.7) 190px,transparent 620px)"></div>':''}<div id=n>${n}</div><img class=c src="file://${D}/c_${k}.png"><div class=u></div><div id=s>${s}</div>${i==5?'<div class=m>Spelldrawn. Coming soon to Meta Quest.</div>':''}`,{waitUntil:'load'});
+await p.evaluate(()=>document.fonts.ready);
+const r=await p.evaluate(([y,h])=>{const c=document.createElement('canvas').getContext('2d'),e=document.getElementById('n');c.font='400px N';const m=c.measureText(e.textContent),w=m.actualBoundingBoxRight+m.actualBoundingBoxLeft,H=m.actualBoundingBoxAscent;const sx=960/w,sy=Math.min(h/H,sx*1.18),q=e.getBoundingClientRect();
+ const base=(400-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent;e.style.transform=`translate(${m.actualBoundingBoxLeft*sx}px,${y-(base-H)*sy}px) scale(${sx},${sy})`;const s=document.getElementById('s');return [sx.toFixed(2),sy.toFixed(2),Math.round(H*sy),s.scrollWidth,Math.round(s.getBoundingClientRect().height)]},[y,h]);
+await p.screenshot({path:`${Z}/slide_${i}.jpg`,type:'jpeg',quality:96});console.log(n,r.join(' '))}
+await b.close()})()
