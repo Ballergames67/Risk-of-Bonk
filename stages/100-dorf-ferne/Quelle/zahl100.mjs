@@ -1,0 +1,9 @@
+import fs from 'fs'; const SP = process.cwd() + '/'; const { lesen } = await import(SP + 'rw_m5/tools/assets/packen.mjs');
+const auf = f => { const b = lesen(f), q = b.readUInt32LE(0); return { K: JSON.parse(b.subarray(4, 4 + q)), I: new Uint16Array(new Uint8Array(b.subarray(4 + q)).buffer) }; };
+const A = auf('rw_m5/v2/assets/dorf_mobil_horizont.bin'), B = auf('t98/aus2/dorf_mobil_horizont.bin');
+const per = X => { const m = new Map(); for (const k of X.K) { const o = m.get(k[0]) || m.set(k[0], { n: 0, f: 0, zwei: false, s: '', s2: '' }).get(k[0]); o.n += k[5] / 3; const z = k[7] > 0; o.f += (z ? k[7] : k[5]) / 3; o.zwei ||= z; o.s += X.I.subarray(k[4], k[4] + k[5]).join(); if (z) o.s2 += X.I.subarray(k[6], k[6] + k[7]).join(); } return m; };
+const a = per(A), b = per(B); let nahNeu = 0, mehr = 0, nahMehr = [], fernMehr = [], zneu = 0, zg = 0; const zeilen = [];
+for (const [n, y] of b) { const x = a.get(n); const dn = x.s !== y.s, df = x.s2 !== y.s2; if (dn) nahNeu++; if (dn && y.n > x.n) nahMehr.push(n); if (y.f > x.f) fernMehr.push(n + ' ' + x.f + '>' + y.f); if (y.zwei && !x.zwei) zneu++; if (y.zwei && x.zwei && df) zg++; if (dn || df) zeilen.push(`| \`${n}\` | ${x.n} | ${y.n}${dn ? '' : ' (wie main)'} | ${x.f} | ${y.f} |`); }
+console.log('Bausteine', b.size, 'geändert', zeilen.length, 'ab60 neu', nahNeu, 'davon mehr', nahMehr.join(), '| 2. Liste main', [...a.values()].filter(x => x.zwei).length, 'neu', [...b.values()].filter(x => x.zwei).length, 'hinzugekommen', zneu, 'ersetzt', zg, '| ab120 mehr:', fernMehr.join('; '));
+const q = [...b].filter(([n, y]) => y.zwei && !a.get(n).zwei).map(([n, y]) => y.f / a.get(n).f).sort((p, r) => p - r); console.log('Anteil ab 120 neu/main', q[0]?.toFixed(2), q.at(-1)?.toFixed(2));
+fs.writeFileSync('t98/tab100.md', '| Bauteil | main ab 60 m | neu ab 60 m | main ab 120 m | neu ab 120 m |\n|---|---:|---:|---:|---:|\n' + zeilen.join('\n') + '\n');
