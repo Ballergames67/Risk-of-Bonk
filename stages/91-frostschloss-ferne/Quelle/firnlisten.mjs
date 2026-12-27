@@ -1,0 +1,14 @@
+// firnlisten.mjs <kit.glb> <fern.bin alt> <horizont.bin alt> <ziel_fern.bin> <ziel_horizont.bin>: eigene Listen für Schneeteile. Zielzahlen je Teil: Weitliste (ab 40 m), Horizont (ab 80 m), 24-m-Liste
+import fs from 'fs'; const S0 = '/arbeit/'; const { lies, netzteil } = await import(S0 + 'rw_82/tools/assets/glb_lesen.mjs'), { lesen } = await import(S0 + 'rw_82/tools/assets/packen.mjs');
+const { MeshoptSimplifier: M } = await import(S0 + 'mopt13/node_modules/meshoptimizer/index.js'); await M.ready;
+const ZIEL = { RK_Trittsteine: [620, 380, 200, 100], RK_Schneehaufen: [220, 90, 48, 26], RK_Schneewehe: [150, 86, 46, 30] };   // 9, 24, 40, 80 m
+const [kit, fern, hor, zf, zh] = process.argv.slice(2), G = lies(kit), J = G.J, L = {};
+for (const n in ZIEL) { const p = J.meshes[(function f(i) { const k = J.nodes[i]; if (k.mesh !== undefined) return k; for (const c of k.children || []) { const r = f(c); if (r) return r; } })(J.scenes[0].nodes.find(i => J.nodes[i].name === n)).mesh].primitives; if (p.length !== 1) throw new Error('mehrere Teile ' + n);
+  const T = netzteil(G, p[0]), A = new Float32Array(T.n * 6); for (let v = 0; v < T.n; v++) for (let e = 0; e < 3; e++) { A[v * 6 + e] = T.W[v * 5 + e]; A[v * 6 + 3 + e] = T.F ? T.F[v * 3 + e] : 1; }
+  let I = T.I; const O = []; for (const z of ZIEL[n]) { const [r, err] = M.simplifyWithAttributes(T.I, T.Q, 3, A, 6, [0.25, 0.25, 0.25, 0.6, 0.6, 0.6], null, z * 3, 1, ['Permissive', 'Prune', 'ErrorAbsolute']); O.push(r); I = r; process.stdout.write(`${n} Ziel ${z}: ${r.length / 3} Fehler ${(err * 100).toFixed(1)} cm\n`); }
+  L[n] = { ecken: T.n, voll: T.I.length, O }; }
+const auf = f => { const b = Buffer.from(lesen(f)), n = b.readUInt32LE(0); return [JSON.parse(b.subarray(4, 4 + n)), new Uint16Array(new Uint8Array(b.subarray(4 + n)).buffer)]; };
+const schreib = (alt, z, neu) => { const [A, I] = auf(alt), T = [], K = []; let p = 0; const lege = s => { const o = p; T.push(Buffer.from(Uint16Array.from(s).buffer)); p += s.length; return o; }; let n = 0;
+  for (const e of A) { const q = e.slice(0, 4), l = L[e[0]]; if (l) { if (l.ecken !== e[2] || l.voll !== e[3]) throw new Error('passt nicht ' + e); for (const s of neu(l.O)) q.push(lege(s), s.length); n++; } else { const da = new Map(); for (let k = 4; k + 1 < e.length; k += 2) { if (e[k] < 0 || !e[k + 1]) { q.push(e[k] < 0 ? -1 : 0, 0); continue; } const s = e[k] + ',' + e[k + 1]; if (!da.has(s)) da.set(s, lege(I.subarray(e[k], e[k] + e[k + 1]))); q.push(da.get(s), e[k + 1]); } } K.push(q); }
+  const k = Buffer.from(JSON.stringify(K)), pad = (4 - k.length % 4) % 4, H = Buffer.alloc(4); H.writeUInt32LE(k.length + pad); fs.writeFileSync(z, Buffer.concat([H, k, Buffer.alloc(pad, 32), ...T])); console.log(z, A.length, 'Einträge,', n, 'neu'); };
+schreib(fern, zf, O => [O[0], O[1], O[2]]); schreib(hor, zh, O => [O[3]]);
