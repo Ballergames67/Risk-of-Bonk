@@ -1,0 +1,4 @@
+# t92_mach5.sh: Listen der Ebene 5 rechnen, setzen, prüfen, in rw_92 einsetzen
+S=/arbeit; cd $S; export MESHOPT=$S/mopt/node_modules/meshoptimizer
+for k in glutthron_mobil glutthron_mobil_plus; do timeout 100 node t90/neu3.mjs $k t90/plan92k.json K | grep -E "${1:-voll}" | cut -c1-110 & done; wait
+for k in glutthron_mobil glutthron_mobil_plus; do node t90/setz.mjs t90/setz_$k.json | sed 's/.*fb//'| grep -v zus; node tools/horizrueck.mjs t90/fb/Z/${k}_horizont.bin rw_main/v2/assets/${k}_rueck.bin t90/fb/Z/${k}_horizont.neu && mv t90/fb/Z/${k}_horizont.neu t90/fb/Z/${k}_horizont.bin; for a in fern horizont; do node t90/prueflisten.mjs rw_main/v2/assets/${k}_$a.bin t90/fb/Z/${k}_$a.bin | grep -v zus| cut -c1-330; done; node t90/gerechnet.mjs rw_main/v2/assets/${k}_fern.bin t90/fb/Z/${k}_fern.bin; done; bash t92_ein.sh rw_92
