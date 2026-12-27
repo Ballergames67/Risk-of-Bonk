@@ -1,5 +1,7 @@
 # Paket 98b: Eisstadt der Ebene 2 in der Ferne
 
+> **Überholt, bitte nicht einbauen.** `b2_horizont.bin` und `b2d_horizont.bin` aus diesem Paket lassen im Spiel Flächen aus: Das Messwerkzeug hatte die Stoffe beidseitig gezeichnet, das Spiel zeichnet sie einseitig. Die Dateien sind hier entfernt, berichtigte Fassungen kommen in `stages/98d-stadt-berichtigt/`. Zahlen, Bilder und die Aussagen zur Bildtreue unten gelten nicht mehr.
+
 ![Burg: voll, main, neu ab 85 m, neu ab 135 m](Bilder-b2.jpg)
 ![Häuser, Mühle, Felsen](Bilder-b2d.jpg)
 

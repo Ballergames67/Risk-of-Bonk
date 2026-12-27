@@ -1,5 +1,7 @@
 # Paket 98: Stadthäuser der Ebene 4 in der Ferne
 
+> **Überholt, bitte nicht einbauen.** `b4_horizont.bin` und `b4d_horizont.bin` aus diesem Paket lassen im Spiel Flächen aus: Das Messwerkzeug hatte die Stoffe beidseitig gezeichnet, das Spiel zeichnet sie einseitig. Die Dateien sind hier entfernt, berichtigte Fassungen kommen in `stages/98d-stadt-berichtigt/`. Zahlen, Bilder und die Aussagen zur Bildtreue unten gelten nicht mehr.
+
 ![75 m und 130 m, main und neu](Bilder-b4.jpg)
 ![Türme, Mauern, Tor](Bilder-b4d.jpg)
 
