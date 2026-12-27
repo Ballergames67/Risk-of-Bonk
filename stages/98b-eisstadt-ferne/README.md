@@ -1,6 +1,6 @@
 # Paket 98b: Eisstadt der Ebene 2 in der Ferne
 
-> **Überholt, bitte nicht einbauen.** `b2_horizont.bin` und `b2d_horizont.bin` aus diesem Paket lassen im Spiel Flächen aus: Das Messwerkzeug hatte die Stoffe beidseitig gezeichnet, das Spiel zeichnet sie einseitig. Die Dateien sind hier entfernt, berichtigte Fassungen kommen in `stages/98d-stadt-berichtigt/`. Zahlen, Bilder und die Aussagen zur Bildtreue unten gelten nicht mehr.
+> **Überholt, bitte nicht einbauen.** `b2_horizont.bin` und `b2d_horizont.bin` aus diesem Paket lassen im Spiel Flächen aus: Das Messwerkzeug hatte die Stoffe beidseitig gezeichnet, das Spiel zeichnet sie einseitig. Die Dateien sind hier entfernt, berichtigte Fassungen liegen in `stages/98d-stadt-berichtigt/`. Zahlen, Bilder und die Aussagen zur Bildtreue unten gelten nicht mehr.
 
 ![Burg: voll, main, neu ab 85 m, neu ab 135 m](Bilder-b2.jpg)
 ![Häuser, Mühle, Felsen](Bilder-b2d.jpg)
@@ -65,7 +65,7 @@ Bei der Last ändert sich also praktisch nichts, das liegt in der Schwankung bew
 ## Bekannt
 
 - Auf dem hinteren Schneedach von `B2_HausD` bleiben ein paar dunkle Bildpunkte, weniger als auf main.
-- `B2_HausD` hat dort auch im vollen Modell eine einzelne graue Kachel (etwa 0,4 m, PC und Brille). Das steckt in `b2d.glb`, die ich nicht angefasst habe.
+- Falsch war hier der Hinweis auf eine graue Kachel an `B2_HausD`. Sie war ein Messfehler, im Spiel gibt es sie nicht.
 
 ## Werkzeuge
 
