@@ -22,7 +22,7 @@ Bezahlt wird das mit leichteren Stufen ab 13 und ab 26 m. Dort zeigte main noch 
 |---|---|
 | `stage5_neu_mobil_fern.bin` | ersetzt die leere Liste, roh |
 
-Die `.glb` sind unverändert, `stage5_neu_mobil_horizont.bin` ebenso. Kernquader bleiben gültig. Die Rückseitenliste von `stage5_neu_mobil` bitte neu rechnen, sie kennt die neuen Dreiecke noch nicht.
+Die `.glb` sind unverändert, eine Horizontliste gibt es für diesen Bausatz nicht. Kernquader bleiben gültig. Die Rückseitenliste von `stage5_neu_mobil` bitte neu rechnen, sie kennt die neuen Dreiecke noch nicht.
 
 ## Gemessen
 

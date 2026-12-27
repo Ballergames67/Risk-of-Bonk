@@ -1,0 +1,14 @@
+// Fellteppich der Jagdhütte: abstehende Zotteln liegen jetzt flach als Saum auf den Dielen, die dunklen Unterseiten verschwinden unter dem Fell, Rentierfell mit dunklem Rücken und hellem Rand; Dielenfugen unten geschlossen
+const FELL = (t, v) => { const V = t.U[v * 2 + 1], [x, y, z] = [0, 1, 2].map(e => t.P[v * 3 + e]); return V > .598 && V < .672 && x > -2 && x < .5 && y > .11 && y < .3 && z > -2 && z < .5; };
+export const fell = (t) => { if (t.stoff !== 'RK_Atlas' || t.nr) return;
+  const M = new Map(), U = [], id = []; for (let v = 0; v < t.n; v++) { const s = [0, 1, 2].map(e => Math.round(t.P[v * 3 + e] * 2000)).join(); if (!M.has(s)) M.set(s, v); id[v] = M.get(s); U[v] = v; } const f = v => { while (U[v] !== v) v = U[v] = U[U[v]]; return v; };
+  for (let q = 0; q < t.I.length; q += 3) { U[f(id[t.I[q]])] = f(id[t.I[q + 1]]); U[f(id[t.I[q + 1]])] = f(id[t.I[q + 2]]); }
+  const G = new Map(); for (let q = 0; q < t.I.length; q += 3) { const a = f(id[t.I[q]]); if (!G.has(a)) G.set(a, new Set()); for (let e = 0; e < 3; e++) G.get(a).add(t.I[q + e]); }
+  const fe = [...G.values()].filter(g => [...g].every(v => FELL(t, v))), gross = fe.reduce((a, b) => a.size > b.size ? a : b), farbe = (v, c) => { for (let i = 0; i < 3; i++) t.F[v * t.fk + i] = c[i]; }, normal = (v, n) => { for (let i = 0; i < 3; i++) t.N[v * 3 + i] = n[i]; };
+  let zo = 0; for (const g of fe) for (const v of g) { const y = t.P[v * 3 + 1];
+    if (g === gross) { if (t.N[v * 3 + 1] < .3) { t.P[v * 3 + 1] = .1; continue; } const r = Math.max(0, Math.min(1, (y - .13) / .04)), k = .92 + .16 * ((Math.sin(v * 12.9898) * 43758.5453 % 1 + 1) % 1); farbe(v, [.80 - .46 * r, .70 - .48 * r, .56 - .42 * r].map(x => x * k)); if (r < .1) t.P[v * 3 + 1] = .1265; }
+    else { t.P[v * 3 + 1] = .1222 + .0015 * ((v * 7) % 3) / 2; normal(v, [0, 1, 0]); farbe(v, [.74, .64, .51]); zo++; } }
+  // Dielen: Unterkanten der Nachbarn treffen sich, der Blick fällt nicht mehr ins Freie
+  const di = [...G.values()].map(g => { const a = [...g], r = e => [Math.min(...a.map(v => t.P[v * 3 + e])), Math.max(...a.map(v => t.P[v * 3 + e]))]; return { a, x: r(0), y: r(1), z: r(2) }; }).filter(d => Math.abs(d.y[0] - .06) < .004 && Math.abs(d.y[1] - .12) < .004 && d.z[1] - d.z[0] > 5.5 && d.x[1] - d.x[0] < 1).sort((a, b) => a.x[0] - b.x[0]);
+  let fu = 0; di.forEach((d, i) => { const re = di[i + 1], li = di[i - 1]; for (const v of d.a) { if (t.P[v * 3 + 1] > .1) continue; if (re && re.x[0] - d.x[1] < .06 && t.P[v * 3] > d.x[1] - .012) t.P[v * 3] = (d.x[1] + re.x[0]) / 2 + .001; else if (li && d.x[0] - li.x[1] < .06 && t.P[v * 3] < d.x[0] + .012) t.P[v * 3] = (d.x[0] + li.x[1]) / 2 - .001; else continue; fu++; } }); console.log('Fellstücke', fe.length, 'Hauptstück', gross.size, 'Zottelecken', zo, 'Dielen', di.length, 'Fugenecken', fu, di.map(d => d.x.map(x => x.toFixed(3)).join('..')).join(' ')); };
+export default { RK_Jagdhuette: fell };
