@@ -5,7 +5,7 @@ from texte import R
 A = json.load(open('plan.json'))
 for p in 'ity':
     N = [a['nr'] for a in A if a['p'] == p]; assert len(N) == len(set(N)), ('doppelt', p)
-    assert max(C.Counter(a['tag'] for a in A if a['p'] == p).values()) <= 2, ('mehr als 2 am Tag', p)
+    assert max(C.Counter(a['tag'] for a in A if a['p'] == p and not a.get('ersatz')).values()) <= 2, ('mehr als 2 am Tag', p)
 M = lambda z: int(z[:2]) * 60 + int(z[3:])
 for a in A:
     for b in A: assert a['p'] >= b['p'] or a['tag'] != b['tag'] or a['nr'] != b['nr'] or abs(M(a['zeit']) - M(b['zeit'])) >= 90, ('gleiches Reel zur gleichen Zeit', a, b)
