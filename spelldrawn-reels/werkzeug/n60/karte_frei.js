@@ -1,0 +1,1 @@
+const c=F.c,L=g.G.layout,o=[];for(let z=-18;z<=22;z+=2){let s=String(z).padStart(4)+' ';for(let x=-18;x<=18;x+=1.5)s+=L.col?.nah?.(c[0]+x,c[1]+z,.6)?'#':'.';o.push(s+' '+(F.boden?F.boden(c[0],c[1]+z).toFixed(1):''))}return o.join('\n')

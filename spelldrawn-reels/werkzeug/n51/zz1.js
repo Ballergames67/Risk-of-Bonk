@@ -1,0 +1,15 @@
+// Ebene 1: Groessen, Auftritt, Kampf ohne Schnitt, alle sechs Seltenheiten, Rune zum Nachmalen (Drachenatem in die Kamera)
+const c=F.c;F.GR('gr1_','tiko',[['rat'],['wolf'],['stag'],['keiler',null,3.4],['orc',null,6]]);F.EN('en1_','orc','Schrei',6.6,{f:0x9ad86a,d:1.35,t:1.1});
+F.KI('et_',{c,spieler:[0,12],warm:40,hell:1.1,tempo:[[0,1],[7.0,.6],[8.2,1]],
+ da:async()=>{F.o={};F.m=await F.mg('vesper',0,0,10);F.w=[[-1.6,5],[1.4,4.2],[-.4,2.6],[2.6,1.6],[-2.8,1.2]].map(([x,z])=>F.fe('wolf',x,z,{rot:0,hp:70}));F.b=F.boss('orc',0,-7);F.licht(0xffe2c0,[4,6,7],t=>1.5)},
+ vor:t=>{F.lichtTakt(t);if(t<1.0)for(const w of F.w)w.stunT=Math.max(w.stunT||0,.2);F.plan(F.o,t,[[.8,()=>F.m.fig.attack()],[1.0,()=>F.wirk(F.m,'kettenblitz',[-.4,.8,4])],[1.9,()=>F.m.fig.attack()],[2.1,()=>F.wirk(F.m,'sturmfront',[0,.8,3])],[3.3,()=>F.b.spiel('Schrei')],[4.4,()=>F.m.fig.attack()],[4.6,()=>F.wirk(F.m,'donnerspeer',[0,3.6,-7])],[5.4,()=>F.b.spiel('Hit')],[6.0,()=>F.b.spiel('Attack_Faustfall')],[6.6,()=>F.m.fig.attack()],[6.8,()=>F.wirk(F.m,'meteor',[0,1,-7])],[8.0,()=>F.b.spiel('Death')]])},
+ kl:{a:{von:.1,bis:10.4,kam:F.fahrt([[1.0,1.5,13.4],[1.5,1.2,11.4],[2.2,.8,7.2],[1.2,.6,2.4],[3.4,.7,-.1],[5.4,1.6,-1.2],[3.6,2.6,3.4],[1.4,1.7,9],[1.0,1.5,13.2]],[[0,1.2,6],[-.2,1,4],[-.4,.9,2.4],[0,3.4,-7],[0,4.2,-7],[0,4.0,-7],[0,3.6,-7],[0,2.8,-7],[0,2.2,-4]],[62,68],{lin:1})}}});
+F.KI('rar_',{c,spieler:[0,12],warm:40,hell:1.12,tempo:[[0,1],[7.6,.7],[8.6,1]],
+ da:async()=>{F.o={};F.m=await F.mg('kael',0,-1.0,4.4);F.b=F.boss('keiler',.2,-2.6,{gr:1.0});F.licht(0xffe2c0,[4,6,7],t=>1.5)},
+ vor:t=>{F.lichtTakt(t);const A=(a,id,r,z=[0,1.2,-3])=>[[a-.22,()=>F.m.fig.attack()],[a,()=>{F.wirk(F.m,id,z)}],[a+.35,()=>F.b.spiel('Hit')]];F.plan(F.o,t,[...A(.6,'glutpfeil',0),...A(1.8,'feuerball',1),...A(3.0,'glutregen',2),...A(4.4,'meteor',3),...A(6.6,'drachenzorn',4),...A(12.4,'himmelsauge',5)])},
+ kl:{a:{von:.35,bis:1.5,kam:F.fahrt([[.9,1.45,7.4],[.8,1.45,7.2]],[[-.1,1.3,0],[-.1,1.3,0]],[50,50])},b:{von:1.55,bis:2.75,kam:F.fahrt([[.9,1.45,7.5],[.8,1.45,7.3]],[[-.1,1.35,0],[-.1,1.35,0]],[52,52])},c:{von:2.75,bis:4.1,kam:F.fahrt([[.9,1.45,7.7],[.8,1.45,7.5]],[[-.1,1.6,0],[-.1,1.6,0]],[56,57])},d:{von:4.2,bis:6.2,kam:F.fahrt([[.9,1.4,8.0],[.8,1.4,8.0]],[[-.1,2.6,0],[-.1,2.2,0]],[64,66],{hell:1.0})},e:{von:6.4,bis:9.4,kam:F.fahrt([[1.0,1.3,9.0],[1.0,1.2,9.4]],[[0,4.6,0],[0,3.6,-3]],[74,76],{hell:.72})},f:{von:12.2,bis:15.2,kam:F.fahrt([[1.0,1.1,9.6],[1.0,1.0,10.2]],[[0,5.2,-3],[0,7.0,-6]],[74,80],{hell:.85})}}});
+F.KI('run_',{c,spieler:[0,-4],warm:40,hell:1.1,tempo:[[0,1],[3.62,.4],[3.95,.8]],
+ da:async()=>{F.o={};F.m=await F.mg('kael',0,0,0,0);F.licht(0xffdcb8,[3,4,6],t=>1.5);F.licht(0xff6a20,[0,1.4,5],t=>4*F.stufe(3.7,4.0,t))},
+ vor:t=>{F.lichtTakt(t);F.plan(F.o,t,[[3.4,()=>F.m.fig.attack()],[3.65,()=>F.wirk(F.m,'drachenatem',[0,1.4,6])]])},
+ kl:{a:{von:.1,bis:5.8,kam:(u,t)=>{const q=F.fahrt([[.25,1.35,4.6],[.1,1.3,3.6],[0,1.3,4.6]],[[0,1.45,0],[0,1.45,0],[0,1.5,0]],[50,54])(u);q.hell=1.1-.8*F.stufe(3.6,3.7,t)*(1-F.stufe(4.05,4.4,t));return q}}}});
+return 'zz1'

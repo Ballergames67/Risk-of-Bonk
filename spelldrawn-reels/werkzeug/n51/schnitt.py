@@ -17,7 +17,7 @@ def anzahl(n):
     if not _N[n]: raise SystemExit('Szene fehlt: ' + n)
     return _N[n]
 @functools.lru_cache(maxsize=60)
-def roh(n, i): return cv2.imread(f'{FILM}{n}_{i:04d}.jpg')
+def roh(n, i): im = cv2.imread(f'{FILM}{n}_{i:04d}.jpg'); return im if im is None or im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4)
 _dis = None
 @functools.lru_cache(maxsize=6)
 def fluss(n, i):
@@ -161,9 +161,10 @@ class Reel:
     def blitz(s, t, k=.6, d=.14, f=(255, 255, 255)): s.bl.append((t, k, d, f)); return s
     def ueber(s, t, art='whip', d=.16, k=1.): s.ub.append((t, art, d, k)); return s  # Übergang um den Schnitt bei t
     def danach(s, f): s.nach.append(f); return s                                    # f(im, t) vor dem Text
-    def ende(s, t0, text='SPELLDRAWN', unter='coming soon to Meta Quest', y=960, f='inter-tight-900', g=112, fu='inter-tight-600', gu=46, sp=-2, dunkel=.45, art='auf', farb=(255, 255, 255), **k):
+    def ende(s, t0, text='SPELLDRAWN', unter='coming soon to Meta Quest', y=960, f='inter-tight-900', g=112, fu='inter-tight-600', gu=46, sp=-2, dunkel=.45, art='auf', farb=(255, 255, 255), ab=0, **k):
+        y = min(y, 1225 - (g * .5 + gu * 1.62 + ab)) if unter else y   # beide Zeilen muessen ueber der Bedienleiste bleiben
         s.dun = (t0, dunkel); s.et = t0; s.n_vor = len(s.texte); s.text(text, t0, s.d + 1, y, art=art, f=f, g=g, sp=sp, farb=farb, aus=0, **k)
-        if unter: s.text(unter, t0 + .18, s.d + 1, y + g * .5 + gu * 1.25, art='fade', f=fu, g=gu, aus=0, farb=farb)
+        if unter: s.text(unter, t0 + .18, s.d + 1, y + g * .5 + gu * 1.62 + ab, art='fade', f=fu, g=gu, aus=0, farb=farb)
         return s
     def grund(s, t):
         dx = dy = r = 0.; z = 1.

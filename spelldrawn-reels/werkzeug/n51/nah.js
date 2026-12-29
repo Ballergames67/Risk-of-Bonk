@@ -1,0 +1,11 @@
+// nah.js: Bausteine fuer Reel 11-20. F.GR = Groessenvergleich (alle Wesen einer Ebene neben demselben Magier), F.EN = Auftritt des Bosses aus dem Dunkel
+F.hoehe=p=>{let a=1e9,b=-1e9;const v=p.r.position.clone();p.r.updateWorldMatrix(true,true);p.r.traverse(o=>{if(o.isSkinnedMesh||o.isMesh){const q=o.geometry.attributes.position;if(!q)return;const s=Math.max(1,Math.floor(q.count/600));for(let i=0;i<q.count;i+=s){o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);if(v.y<a)a=v.y;if(v.y>b)b=v.y}}});return b-a};
+F.GR=(n,ch,L,o={})=>{const D=1.15;F.KI(n,{c:o.c||F.c,yaw:o.yaw||0,spieler:[0,9],warm:30,hell:o.hell||1.12,tempo:[[0,1]],
+ da:async()=>{F.o={};F.m=await F.mg(ch,0,0,0,0);F.g=L.map(([k,x,w,cl])=>{const p=F.pp(k,0,0,0,1,cl||'Idle');p.k=k;p.r.visible=false;return p});F.licht(0xfff2dc,[4,6,7],t=>o.l||1.6);F.licht(o.f||0x7aa0ff,[-6,5,-6],t=>2.0)},
+ vor:(t,i)=>{F.lichtTakt(t);if(i===2)F.GH=F.g.map(p=>[p.k,+F.hoehe(p).toFixed(2)]);const j=Math.min(L.length-1,Math.floor(t/D));F.g.forEach((p,q)=>p.r.visible=q===j);const h=F.GH?.[j]?.[1]||2,w=L[j][2]||h*.6;const q=F.PB(L[j][1]??(.55+w*.5),0,-.1);F.g[j].r.position.set(q[0],q[1],q[2]);if(F.o.j!==j){F.o.j=j;const a=Object.keys(F.g[j].c.actions);const cl=['Schrei','Roar','Howl','Attack','Idle'].find(x=>a.includes(x));if(cl)F.g[j].play(cl,1,.1)}},
+ kl:Object.fromEntries(L.map(([k,x,w],j)=>['abcdefghij'[j],{von:j*D+.02,bis:(j+1)*D,w:.5,kam:(u,t)=>{const h=Math.max(2.0,F.GH?.[j]?.[1]||2),b=Math.max(h*1.18,((w||h*.6)+1.6)*1.5);const d=b/(2*Math.tan(22*Math.PI/180))*(1.03-.05*u);const m=((w||h*.6)+.0)*.42;return{pos:F.PB(m-.3*h*.25,Math.max(.7,h*.28),d),blick:F.PB(m,h*.52,0),fov:44}}}]))})};
+F.EN=(n,k,cl,H,o={})=>{F.KI(n,{c:F.c,spieler:[0,14],warm:40,hell:1.0,tempo:[[0,1]],
+ da:async()=>{F.o={};F.b=F.boss(k,0,-6,{rot:0});F.licht(o.f||0xff7a3a,[0,H*.8,-14],t=>5*F.stufe(.1,.7,t));F.licht(0xdfe8ff,[5,6,8],t=>1.9*F.stufe(.75,1.15,t))},
+ vor:t=>{F.lichtTakt(t);F.plan(F.o,t,[[o.t||.45,()=>F.b.spiel(cl)]])},
+ kl:{a:{von:.05,bis:2.3,kam:(u,t)=>{const D=o.d||1,q=F.fahrt([[H*.36*D,.35,H*.95*D-6],[H*.12*D,.5,H*.72*D-6]],[[0,H*.5,-6],[0,H*.62,-6]],[66,58],{raus:1,roll:[.07,0]})(u);q.hell=.16+(o.hell||.98)*F.s3(F.stufe(.55,1.0,t));return q}}}})};
+return 'nah'

@@ -1,0 +1,1 @@
+const r={};for(const k of ['orc','keiler','koloss','frostriese','waechter','witwe','skarabaeus','sandgolem','azgor','glutritter']){try{const p=F.pp(k,0,-60,0);r[k]=Object.keys(p.c.actions).map(n=>n+':'+p.c.actions[n].getClip().duration.toFixed(1)).join(' ');p.weg()}catch(e){r[k]=e.message.slice(0,60)}}return r

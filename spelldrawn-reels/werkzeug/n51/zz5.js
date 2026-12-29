@@ -1,0 +1,7 @@
+// Ebene 5: Groessen, Auftritt, vier goettliche Zauber gleichzeitig
+const c=F.c;F.GR('gr5_','aldren',[['imp'],['hound'],['brute'],['glutritter',null,3],['azgor',null,7]]);F.EN('en5_','azgor','Schrei',9,{f:0xff4a18});
+F.KI('vier_',{c,spieler:[0,12],warm:40,hell:1.3,tempo:[[0,1],[4.1,.6],[5.4,1],[7.4,.5],[8.2,1]],
+ da:async()=>{F.o={};F.M=[];for(const [ch,x,z] of [['naia',-3.4,8.4],['brann',-1.2,9.4],['sylva',1.2,9.4],['orin',3.4,8.4]])F.M.push(await F.mg(ch,0,x,z,Math.PI));F.b=F.boss('azgor',0,-10,{frei:1});F.licht(0xffd8b0,[4,6,8],t=>1.5)},
+ vor:t=>{F.lichtTakt(t);F.plan(F.o,t,[[.05,()=>F.b.spiel('Schrei')],[2.9,()=>F.M.forEach(f=>f.fig.attack())],[3.3,()=>F.wirk(F.M[0],'leviathan',[0,1,-10])],[3.4,()=>F.wirk(F.M[1],'walhall',[0,1,-10])],[3.5,()=>F.wirk(F.M[2],'weltenbaum',[-6,1,-8])],[3.6,()=>F.wirk(F.M[3],'himmelsauge',[0,1,-10])],[5.2,()=>F.b.spiel('Hit')],[7.4,()=>F.b.spiel('Death')]])},
+ kl:{a:{von:.1,bis:1.2,kam:F.fahrt([[2.6,.5,2],[2.0,.6,1]],[[0,5.4,-10],[0,6,-10]],[70,64])},b:{von:1.0,bis:3.2,kam:F.fahrt([[-3.0,1.1,4.6],[3.0,1.1,4.6]],[[-2.6,1.3,9],[2.6,1.3,9]],[60,60],{lin:1,hell:1.7})},c:{von:3.0,bis:5.2,kam:(u,t)=>{const q=F.fahrt([[0,1.6,16.5],[0,2.4,18]],[[0,3.4,-4],[0,5.6,-8]],[66,78])(u);q.hell=1.3-.88*F.stufe(3.25,3.7,t);return q}},d:{von:4.8,bis:6.8,kam:F.fahrt([[11.5,1.6,1],[10,2.6,4]],[[-1,5,-9],[-1,5.4,-9]],[76,74],{hell:.42})},e:{von:6.4,bis:9.4,kam:F.fahrt([[2.4,.6,15],[1.6,.9,14]],[[0,5.2,-9],[0,3.6,-9]],[72,66],{hell:.4})}}});
+return 'zz5'
